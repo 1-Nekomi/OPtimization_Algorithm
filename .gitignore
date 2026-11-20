@@ -1,2 +1,9 @@
-docs
-build
+/docs/
+/uv.lock
+
+/.venv/
+/dist/
+__pycache__/
+
+/core/build/
+/build/
