@@ -1,3 +1,10 @@
+/**
+ * @file Box.cpp
+ * @author Nekomi-2026212283
+ * @copyright Southwest Jiaotong University 2026/11/22
+ * @brief Box.h文件中的接口实现文件
+ */
+
 #include"opt/Box.h"
 #include"opt/Types.h"
 
@@ -55,7 +62,10 @@ Vector Box::from_unit(const Vector &u) const{
 
     Vector x(dim());
     for(Index i = 0;i < u.size();i++){
-        x[i] = lower_[i] + (upper_[i] - lower_[i]) * u[i];
+        if(u[i] == Real(0)) x[i] = lower_[i];
+        else if(u[i] == Real(1)) x[i] = upper_[i];
+        else
+            x[i] = lower_[i] + (upper_[i] - lower_[i]) * u[i];
     }
 
     return x;
@@ -66,6 +76,7 @@ Vector Box::clamp_unit(const Vector &u) const{
 
     Vector r(u);
     for(Index i = 0;i < u.size();i++){
+        if(!std::isfinite(r[i])) throw std::invalid_argument("Invalid agrument!");
         r[i] = std::clamp(r[i],Real(0),Real(1));
     }
 
